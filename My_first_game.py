@@ -53,7 +53,7 @@ def enemy(x,y):
 
 def is_collision(enemy_x,enemy_y,bullet_x,bullet_y):                           #collision checking like by using distance logic 
     distance=m.sqrt((m.pow(enemy_x-bullet_x,2))+(m.pow(enemy_y-bullet_y,2)))
-    return distance > 50
+    return distance < 50
 
 def score_display(score,x,y):  # score displaying fnc
     font=pygame.font.Font('freesansbold.ttf',30) 
@@ -95,7 +95,7 @@ def main(window,):                                                            # 
         enemy_change_y.append(40)
 
     while run:
-        clock.tick(FPS)                                             #for controling the the frames 
+        _ = clock.tick(FPS)                                             #for controling the the frames 
         for event in pygame.event.get():
             if event.type==pygame.QUIT:                             #for getting the list of commands
                 run=False
@@ -109,11 +109,11 @@ def main(window,):                                                            # 
                     bullet_y = 700
                     bullet_state = "fire"
                     bullet_sound.play()
-            if event.type==pygame.KEYUP and event.key==pygame.K_a or event.key==pygame.K_d:
+            if event.type == pygame.KEYUP and  (event.key == pygame.K_a or event.key == pygame.K_d):
                 changedvel=0                  
         window.fill((0,0,0))
         window.blit(bg,(0,0))
-        player_x+=changedvel                                       #checking for boundary of spaceship so it does not go out of bounds
+        player_x += changedvel                                       #checking for boundary of spaceship so it does not go out of bounds
         if player_x<=0:                      
             player_x=0
         elif player_x>=936:
