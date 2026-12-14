@@ -1,9 +1,11 @@
-import os                                               #module's initializing 
 import math as m
-import pygame
+import os  #module's initializing 
 import random
+from os.path import join
+
+import pygame
 from pygame import mixer
-from os.path import isfile,join 
+
                                                         #initializing the program 
 pygame.init()  
 pygame.display.set_caption("SPACE INVADER")  
@@ -56,10 +58,7 @@ def enemy(x,y):
 
 def is_collision(enemy_x,enemy_y,bullet_x,bullet_y):                           #collision checking like by using distance logic 
     distance=m.sqrt((m.pow(enemy_x-bullet_x,2))+(m.pow(enemy_y-bullet_y,2)))
-    if distance<50:
-        return True
-    else:
-        return False
+    return distance > 50
 
 def score_display(score,x,y):  # score displaying fnc
     font=pygame.font.Font('freesansbold.ttf',30) 
@@ -110,15 +109,13 @@ def main(window,):                                                            # 
                     changedvel=-5.5
                 if event.key==pygame.K_d:
                     changedvel=+5.5
-                if event.key==pygame.K_SPACE:                       #for bullet firing controls 
-                    if bullet_state == "ready":
-                        bullet_x = player_x
-                        bullet_y = 700
-                        bullet_state = "fire"
-                        bullet_sound.play()
-            if event.type==pygame.KEYUP:
-                if event.key==pygame.K_a or event.key==pygame.K_d:
-                    changedvel=0                  
+                if event.key==pygame.K_SPACE and bullet_state == "ready":                       #for bullet firing controls 
+                    bullet_x = player_x
+                    bullet_y = 700
+                    bullet_state = "fire"
+                    bullet_sound.play()
+            if event.type==pygame.KEYUP and event.key==pygame.K_a or event.key==pygame.K_d:
+                changedvel=0                  
         window.fill((0,0,0))
         window.blit(bg,(0,0))
         player_x+=changedvel                                       #checking for boundary of spaceship so it does not go out of bounds
@@ -152,7 +149,7 @@ def main(window,):                                                            # 
                     bullet_y=700
                     bullet_state="ready" 
                     score+=1
-                    collision_sound.play()
+                    _ = collision_sound.play()
                     enemy_x[i]=random.randint(0,936)               #again giving them new position after the bullet has hit them 
                     enemy_y[i]=random.randint(50,200)
              if bullet_y <= 0:
@@ -160,7 +157,7 @@ def main(window,):                                                            # 
                 bullet_state = "ready"           
         player(player_x,player_y)
         for i in range(7):
-            enemy(enemy_x[i],enemy_y[i])
+            enemy(enemy_x[i], enemy_y[i])
         score_display(score,text_x,text_y)    
         pygame.display.update()
     pygame.quit()     
